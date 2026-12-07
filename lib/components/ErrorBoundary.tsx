@@ -149,7 +149,16 @@ export class ErrorBoundary extends Component<
 }
 
 function hasArrayChanged(a: unknown[] = [], b: unknown[] = []) {
-  return (
-    a.length !== b.length || a.some((item, index) => !Object.is(item, b[index]))
-  );
+  if (a.length !== b.length) {
+    return true;
+  }
+
+  // Compare by index so a hole in one array does not skip the other value.
+  for (let index = 0; index < a.length; index++) {
+    if (!Object.is(a[index], b[index])) {
+      return true;
+    }
+  }
+
+  return false;
 }

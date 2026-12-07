@@ -155,6 +155,30 @@ describe("ErrorBoundary", () => {
       expect(container.textContent).toBe("Content");
     });
 
+    it("should reset when a sparse resetKeys entry gains a value", () => {
+      const sparseKeys = new Array<unknown>(1);
+      const onReset = vi.fn();
+
+      shouldThrow = true;
+      render({ onReset, resetKeys: sparseKeys });
+      expect(container.textContent).toBe("Error");
+
+      shouldThrow = false;
+      render({ onReset, resetKeys: [undefined] });
+      expect(onReset).not.toHaveBeenCalled();
+
+      render({ onReset, resetKeys: sparseKeys });
+      expect(onReset).not.toHaveBeenCalled();
+
+      render({ onReset, resetKeys: ["loaded"] });
+      expect(onReset).toHaveBeenCalledWith({
+        next: ["loaded"],
+        prev: sparseKeys,
+        reason: "keys",
+      });
+      expect(container.textContent).toBe("Content");
+    });
+
     it("should catch errors thrown again after reset", () => {
       shouldThrow = true;
       render({ resetKeys: [1] });
