@@ -1,7 +1,6 @@
 import {
   AppRoot,
   Callout,
-  Code,
   ExternalLink,
   type CommonQuestion,
   type DefaultPath,
@@ -9,8 +8,6 @@ import {
 } from "react-lib-tools";
 import { repository } from "../package.json";
 import Logo from "../public/favicon.svg?react";
-import { html as htmlNpmResolution } from "../public/generated/examples/NpmResolution.json";
-import { html as htmlYarnResolution } from "../public/generated/examples/YarnResolution.json";
 import { Link } from "./components/Link";
 import { routes, type Path } from "./routes";
 
@@ -125,26 +122,24 @@ const commonQuestions: CommonQuestion[] = [
     answer: (
       <>
         <p>
-          This error can be caused by a version mismatch between{" "}
-          <code>react</code> and <code>@types/react</code>. To fix this, ensure
-          that both match exactly.
+          This error can be caused by incompatible or multiple versions of{" "}
+          <code>react</code> and <code>@types/react</code>. Version 6 of this
+          library supports React 18 and 19. Ensure that{" "}
+          <code>@types/react</code> uses the same major version as React. For
+          example, in a React 18 project:
         </p>
         <p>
-          For NPM, you may need to use an{" "}
-          <ExternalLink href="https://docs.npmjs.com/cli/v9/configuring-npm/package-json#overrides">
-            override
-          </ExternalLink>
-          :
+          If using npm: <code>npm install --save-dev @types/react@18</code>
         </p>
-        <Code html={htmlNpmResolution} />
         <p>
-          Yarn has a similar mechanism called a{" "}
-          <ExternalLink href="https://yarnpkg.com/cli/set/resolution">
-            resolution
-          </ExternalLink>
-          :
+          If using Yarn: <code>yarn add --dev @types/react@18</code>
         </p>
-        <Code html={htmlYarnResolution} />
+        <p>
+          For React 19, use <code>@types/react@19</code> instead. If the error
+          persists, inspect the dependency tree for multiple versions (for
+          example, <code>npm ls @types/react</code> or{" "}
+          <code>yarn why @types/react</code>).
+        </p>
       </>
     ),
   },
