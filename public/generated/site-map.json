@@ -70,7 +70,7 @@
       {
         "id": "react-types-mismatch",
         "title": "ErrorBoundary cannot be used as a JSX component",
-        "text": "ErrorBoundary cannot be used as a JSX component This error can be caused by incompatible or multiple versions of react and @types/react. Version 6 of this library supports React 18 and 19. Ensure that @types/react uses the same major version as React. For example, in a React 18 project: If using npm: npm install --save-dev @types/react@18 If using Yarn: yarn add --dev @types/react@18 For React 19, use @types/react@19 instead. If the error persists, inspect the dependency tree for multiple versions (for example, npm ls @types/react or yarn why @types/react)."
+        "text": "ErrorBoundary cannot be used as a JSX component This error can be caused by incompatible or multiple versions of react and @types/react. Version 6 of this library supports React 18 and 19. Ensure that @types/react uses the same major version as React. For example, in a React 18 project: If your project uses @types/react-dom, update it to the same major version in the same command. For example: If the error persists, inspect the dependency tree for multiple versions (for example, npm ls @types/react or yarn why @types/react). If more than one version is listed, update the dependency that pulls in the other version, or force a single version with overrides (npm, using \"$@types/react\" as the value to match your direct dependency) or resolutions (Yarn)."
       },
       {
         "id": "module-resolution-error",

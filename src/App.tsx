@@ -1,6 +1,7 @@
 import {
   AppRoot,
   Callout,
+  Code,
   ExternalLink,
   type CommonQuestion,
   type DefaultPath,
@@ -8,6 +9,8 @@ import {
 } from "react-lib-tools";
 import { repository } from "../package.json";
 import Logo from "../public/favicon.svg?react";
+import { html as htmlInstallTypes } from "../public/generated/examples/InstallTypes.json";
+import { html as htmlNpmInstallTypesWithReactDom } from "../public/generated/examples/NpmInstallTypesWithReactDom.json";
 import { Link } from "./components/Link";
 import { routes, type Path } from "./routes";
 
@@ -128,17 +131,27 @@ const commonQuestions: CommonQuestion[] = [
           <code>@types/react</code> uses the same major version as React. For
           example, in a React 18 project:
         </p>
+        <Code html={htmlInstallTypes} />
         <p>
-          If using npm: <code>npm install --save-dev @types/react@18</code>
+          If your project uses <code>@types/react-dom</code>, update it to the
+          same major version in the same command. For example:
         </p>
+        <Code html={htmlNpmInstallTypesWithReactDom} />
         <p>
-          If using Yarn: <code>yarn add --dev @types/react@18</code>
-        </p>
-        <p>
-          For React 19, use <code>@types/react@19</code> instead. If the error
-          persists, inspect the dependency tree for multiple versions (for
-          example, <code>npm ls @types/react</code> or{" "}
-          <code>yarn why @types/react</code>).
+          If the error persists, inspect the dependency tree for multiple
+          versions (for example, <code>npm ls @types/react</code> or{" "}
+          <code>yarn why @types/react</code>). If more than one version is
+          listed, update the dependency that pulls in the other version, or
+          force a single version with{" "}
+          <ExternalLink href="https://docs.npmjs.com/cli/v12/configuring-npm/package-json#overrides">
+            <code>overrides</code>
+          </ExternalLink>{" "}
+          (npm, using <code>"$@types/react"</code> as the value to match your
+          direct dependency) or{" "}
+          <ExternalLink href="https://yarnpkg.com/configuration/manifest#field-resolutions">
+            <code>resolutions</code>
+          </ExternalLink>{" "}
+          (Yarn).
         </p>
       </>
     ),

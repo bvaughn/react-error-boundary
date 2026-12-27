@@ -126,8 +126,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.1(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       react-lib-tools:
-        specifier: 0.0.78
-        version: 0.0.78(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(typescript@5.8.3)
+        specifier: 0.0.80
+        version: 0.0.80(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(typescript@5.8.3)
       react-router-dom:
         specifier: ^7.6.3
         version: 7.11.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -370,11 +370,17 @@ packages:
   '@codemirror/language@6.12.1':
     resolution: {integrity: sha512-Fa6xkSiuGKc8XC8Cn96T+TQHYj4ZZ7RdFmXA3i9xe/3hLHfwPZdM+dqfX0Cp0zQklBKhVD8Yzc8LS45rkqcwpQ==}
 
+  '@codemirror/legacy-modes@6.5.5':
+    resolution: {integrity: sha512-9ltT214oMb3Y1w5eAZMSigzrjzZnMI2Wa3Feq73rU/i4C56MkwrpfswfQYOr28C5pXr6dWwspNTMyeHXlzWMxg==}
+
   '@codemirror/lint@6.9.2':
     resolution: {integrity: sha512-sv3DylBiIyi+xKwRCJAAsBZZZWo82shJ/RTMymLabAdtbkV5cSKwWDeCgtUq3v8flTaXS2y1kKkICuRYtUswyQ==}
 
   '@codemirror/state@6.5.3':
     resolution: {integrity: sha512-MerMzJzlXogk2fxWFU1nKp36bY5orBG59HnPiz0G9nLRebWa0zXuv2siH6PLIHBvv5TH8CkQRqjBs0MlxCZu+A==}
+
+  '@codemirror/streamparser@6.0.0':
+    resolution: {integrity: sha512-JTFPF6xrfjt0mnfGPgzcLiMwYmvIyNaoizp8BYzv8FE8KrT6GBGDZ190rtt+O7Wke3gG/MFHyiY9YGNeimof4w==}
 
   '@codemirror/view@6.39.7':
     resolution: {integrity: sha512-3Vif9hnNHJnl2YgOtkR/wzGzhYcQ8gy3LGdUhkLUU8xSBbgsTxrE8he/CMTpeINm5TgxLe2FmzvF6IYQL/BSAg==}
@@ -3100,8 +3106,8 @@ packages:
   react-is@17.0.2:
     resolution: {integrity: sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w==}
 
-  react-lib-tools@0.0.78:
-    resolution: {integrity: sha512-/NI6aDNn7qTEyHdJ2z4FWNuZxdyV4Rf2PEt5yX1Zz9bQyJD2/4qklCqQAY6PUfoN+Nq80clTwlffYBcCtiBISA==}
+  react-lib-tools@0.0.80:
+    resolution: {integrity: sha512-XEMKsjn5pv+o0K8XlYlHpbcbmJ4u5Rq2VFpYALz9O2biUR9frwUcwQX2uNQSpcku6sA0vnwcRFhq8o+BVOQ/Rg==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -4021,6 +4027,10 @@ snapshots:
       '@lezer/lr': 1.4.5
       style-mod: 4.1.3
 
+  '@codemirror/legacy-modes@6.5.5':
+    dependencies:
+      '@codemirror/streamparser': 6.0.0
+
   '@codemirror/lint@6.9.2':
     dependencies:
       '@codemirror/state': 6.5.3
@@ -4030,6 +4040,8 @@ snapshots:
   '@codemirror/state@6.5.3':
     dependencies:
       '@marijn/find-cluster-break': 1.0.2
+
+  '@codemirror/streamparser@6.0.0': {}
 
   '@codemirror/view@6.39.7':
     dependencies:
@@ -6568,7 +6580,7 @@ snapshots:
 
   react-is@17.0.2: {}
 
-  react-lib-tools@0.0.78(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(typescript@5.8.3):
+  react-lib-tools@0.0.80(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(typescript@5.8.3):
     dependencies:
       '@codemirror/lang-css': 6.3.1
       '@codemirror/lang-html': 6.4.11
@@ -6576,6 +6588,7 @@ snapshots:
       '@codemirror/lang-json': 6.0.2
       '@codemirror/lang-markdown': 6.5.0
       '@codemirror/language': 6.12.1
+      '@codemirror/legacy-modes': 6.5.5
       '@codemirror/state': 6.5.3
       '@lezer/highlight': 1.2.3
       '@ts-ast-parser/core': 0.8.0(typescript@5.8.3)

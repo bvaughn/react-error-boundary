@@ -1,0 +1,3 @@
+{
+  "html": "<div><span class=\"tok-keyword\">npm</span><span class=\"\"> install </span><span class=\"tok-propertyName\">--save-dev</span><span class=\"\"> @types/react@18 @types/react-dom@18</span></div>"
+}

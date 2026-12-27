@@ -1,0 +1,3 @@
+{
+  "html": "<div><span class=\"tok-comment\"># NPM</span><span class=\"\"></span></div>\n<div><span class=\"\"></span><span class=\"tok-keyword\">npm</span><span class=\"\"> install </span><span class=\"tok-propertyName\">--save-dev</span><span class=\"\"> @types/react@18</span></div>\n<div>&nbsp;</div>\n<div><span class=\"\"></span><span class=\"tok-comment\"># Yarn</span><span class=\"\"></span></div>\n<div><span class=\"\"></span><span class=\"tok-keyword\">yarn</span><span class=\"\"> add </span><span class=\"tok-propertyName\">--dev</span><span class=\"\"> @types/react@18</span></div>"
+}
