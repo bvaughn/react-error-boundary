@@ -208,29 +208,27 @@ Convenience hook for imperatively showing or dismissing error boundaries.
 
 # FAQ
 ## `ErrorBoundary` cannot be used as a JSX component
-This error can be caused by a version mismatch between [react](https://npmjs.com/package/react) and [@types/react](https://npmjs.com/package/@types/react). To fix this, ensure that both match exactly, e.g.:
+This error can be caused by incompatible or multiple versions of [react](https://npmjs.com/package/react) and [@types/react](https://npmjs.com/package/@types/react). Version 6 of this library supports React 18 and 19. Ensure that `@types/react` uses the same major version as React. For example, in a React 18 project:
 
-If using NPM:
-```json
-{
-  ...
-  "overrides": {
-    "@types/react": "17.0.60"
-  },
-  ...
-}
+If using npm:
+
+```sh
+npm install --save-dev @types/react@18
 ```
 
 If using Yarn:
-```json
-{
-  ...
-  "resolutions": {
-    "@types/react": "17.0.60"
-  },
-  ...
-}
+
+```sh
+yarn add --dev @types/react@18
 ```
+
+For React 19, use `@types/react@19` instead. If your project uses `@types/react-dom`, update it to the same major version in the same command. For example:
+
+```sh
+npm install --save-dev @types/react@18 @types/react-dom@18
+```
+
+If the error persists, inspect the dependency tree for multiple versions (for example, `npm ls @types/react` or `yarn why @types/react`). If more than one version is listed, update the dependency that pulls in the other version, or force a single version with [`overrides`](https://docs.npmjs.com/cli/v12/configuring-npm/package-json#overrides) (npm, using `"$@types/react"` as the value to match your direct dependency) or [`resolutions`](https://yarnpkg.com/configuration/manifest#field-resolutions) (Yarn).
 
 ---
 
